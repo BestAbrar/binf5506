@@ -1,0 +1,50 @@
+Building DAG of jobs...
+Using shell: /usr/bin/bash
+Provided cores: 1 (use --cores to define parallelism)
+Rules claiming more threads will be scaled down.
+Job stats:
+job                   count
+------------------  -------
+all                       1
+create_dirs               1
+download_reference        1
+total                     3
+
+Select jobs to execute...
+
+[Sat Feb 28 01:42:41 2026]
+rule create_dirs:
+    output: results/snakemake/dirs_created
+    jobid: 1
+    reason: Missing output files: results/snakemake/dirs_created
+    resources: tmpdir=/tmp
+
+[Sat Feb 28 01:42:41 2026]
+Finished job 1.
+1 of 3 steps (33%) done
+Select jobs to execute...
+
+[Sat Feb 28 01:42:41 2026]
+rule download_reference:
+    input: results/snakemake/dirs_created
+    output: results/raw/refrence.fasta
+    jobid: 2
+    reason: Missing output files: results/raw/refrence.fasta; Input files updated by another job: results/snakemake/dirs_created
+    resources: tmpdir=/tmp
+
+[Sat Feb 28 01:42:41 2026]
+Error in rule download_reference:
+    jobid: 2
+    input: results/snakemake/dirs_created
+    output: results/raw/refrence.fasta
+    shell:
+        
+        echo Downloading reference genome...
+        efetch -db nucleotide -id $REF_ID -format fasta > $RAW_DIR/reference.fasta
+        echo Downloaded reference genome!
+        
+        (one of the commands exited with non-zero exit code; note that snakemake uses bash strict mode!)
+
+Shutting down, this might take some time.
+Exiting because a job execution failed. Look above for error message
+Complete log: .snakemake/log/2026-02-28T014241.388247.snakemake.log

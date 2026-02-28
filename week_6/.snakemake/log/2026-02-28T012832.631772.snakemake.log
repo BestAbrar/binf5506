@@ -1,0 +1,2 @@
+SyntaxError in file /home/ubuntu/binf5506/week_6/Snakefile, line 30:
+Unexpected keyword inport in rule definition (Snakefile, line 30)
